@@ -75,7 +75,8 @@ footer{background:var(--navy);color:#c9d1e3;font-size:14px}
 @media(max-width:600px){.points{grid-template-columns:minmax(0,1fr)}.links a:not(.btn){display:none}.top p{font-size:17px}}
 .fig{z-index:1}.fig svg{pointer-events:auto}
 .tile{cursor:pointer}.tile .tin{transition:transform .18s;transform-box:fill-box;transform-origin:center}.tile:hover .tin,.tile:focus-visible .tin{transform:scale(1.06)}.tile:focus-visible{outline:none}
-html{scroll-behavior:smooth}.app.flash{animation:flash 5s ease forwards;outline:2px solid var(--accent);outline-offset:4px}
+html{scroll-behavior:smooth}.app{scroll-margin-top:clamp(72px,14vh,140px)}
+.app.flash{animation:flash 5s ease forwards;outline:2px solid var(--accent);outline-offset:4px}
 @keyframes flash{0%,75%{outline-color:var(--accent)}100%{outline-color:transparent}}
 .pulse{animation:pulse 4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
