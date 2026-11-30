@@ -75,7 +75,8 @@ footer{background:var(--navy);color:#c9d1e3;font-size:14px}
 @media(max-width:600px){.points{grid-template-columns:minmax(0,1fr)}.links a:not(.btn){display:none}.top p{font-size:17px}}
 .fig{z-index:1}.fig svg{pointer-events:auto}
 .tile{cursor:pointer}.tile .tin{transition:transform .18s;transform-box:fill-box;transform-origin:center}.tile:hover .tin,.tile:focus-visible .tin{transform:scale(1.06)}.tile:focus-visible{outline:none}
-html{scroll-behavior:smooth}.app:target{outline:2px solid var(--accent);outline-offset:4px}
+html{scroll-behavior:smooth}.app.flash{animation:flash 5s ease forwards;outline:2px solid var(--accent);outline-offset:4px}
+@keyframes flash{0%,75%{outline-color:var(--accent)}100%{outline-color:transparent}}
 .pulse{animation:pulse 4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -212,6 +213,10 @@ function draw(){
   </svg>`;
 }
 draw();
+function flash(id){const el=document.getElementById(id);if(!el||!el.classList.contains('app'))return;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('flash'),5000)}
+addEventListener('hashchange',()=>flash(location.hash.slice(1)));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#app-"]');if(a&&a.getAttribute('href')===location.hash)flash(location.hash.slice(1))});
+if(location.hash.startsWith('#app-'))flash(location.hash.slice(1));
 }
 </script>
 
